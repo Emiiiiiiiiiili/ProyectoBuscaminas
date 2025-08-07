@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: buscaminas_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: buscaminas_db
+      MYSQL_USER: buscaminas_user
+      MYSQL_PASSWORD: buscaminas123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - buscaminas_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: buscaminas_phpmyadmin
+    restart: always
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: buscaminas_user
+      PMA_PASSWORD: buscaminas123
+    ports:
+      - "8081:80"
+    depends_on:
+      - mysql
+    networks:
+      - buscaminas_network
+
+volumes:
+  mysql_data:
+
+networks:
+  buscaminas_network:
+    driver: bridge 
