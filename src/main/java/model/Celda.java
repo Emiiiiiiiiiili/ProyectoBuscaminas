@@ -5,7 +5,7 @@ package model;
  * Sigue el principio de responsabilidad única (SRP) de SOLID.
  */
 public class Celda {
-    private boolean esMina;
+    private boolean esaMina;
     private boolean estaRevelada;
     private boolean estaMarcada;
     private int minasAdyacentes;
@@ -16,7 +16,7 @@ public class Celda {
      * Establece todos los valores en su estado inicial.
      */
     public Celda() {
-        this.esMina = false;
+        this.esaMina = false;
         this.estaRevelada = false;
         this.estaMarcada = false;
         this.minasAdyacentes = 0;
@@ -28,7 +28,7 @@ public class Celda {
      * @return true si la celda es una mina, false en caso contrario
      */
     public boolean esMina() {
-        return esMina;
+        return esaMina;
     }
     
     /**
@@ -61,7 +61,7 @@ public class Celda {
      * Cambia el estado de la celda para indicar que contiene una mina.
      */
     public void establecerComoMina() {
-        this.esMina = true;
+        this.esaMina = true;
     }
     
     /**
@@ -94,7 +94,7 @@ public class Celda {
      * @return true si la celda es segura y no tiene minas vecinas
      */
     public boolean esVacia() {
-        return !esMina && minasAdyacentes == 0;
+        return !esaMina && minasAdyacentes == 0;
     }
     
     /**
@@ -102,7 +102,7 @@ public class Celda {
      * @return true si la celda no es mina pero tiene minas vecinas
      */
     public boolean tieneMinasAdyacentes() {
-        return !esMina && minasAdyacentes > 0;
+        return !esaMina && minasAdyacentes > 0;
     }
     
     /**
@@ -110,7 +110,7 @@ public class Celda {
      * Restablece todos los valores a false/0.
      */
     public void reiniciar() {
-        this.esMina = false;
+        this.esaMina = false;
         this.estaRevelada = false;
         this.estaMarcada = false;
         this.minasAdyacentes = 0;

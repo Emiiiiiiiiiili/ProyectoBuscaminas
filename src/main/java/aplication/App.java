@@ -24,7 +24,8 @@ public class App extends Application {
 
         // Configuración de la ventana
         stage.centerOnScreen();
-        stage.initStyle(StageStyle.UNDECORATED);
+        stage.initStyle(StageStyle.UNDECORATED)
+        ;
         stage.setResizable(false);
         stage.setAlwaysOnTop(true);
 
