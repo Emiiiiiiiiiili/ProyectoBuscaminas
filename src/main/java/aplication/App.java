@@ -15,7 +15,7 @@ public class App extends Application {
         launch();
     }
 //bruhhh, hhh, xd
-
+//para hacer el push0
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("buscaminas.fxml"));
